@@ -1,0 +1,170 @@
+.. include:: header.rst
+
+.. _About:
+
+
+
+.. _About_Features:
+
+Features Comparison
+-----------------------------------------------
+
+
+.. _About_Feature_Matrix:
+
+Feature Matrix
+~~~~~~~~~~~~~~~~~~~
+
+The following table illustrates how |PyMuPDF| compares with other typical solutions.
+
+
+.. include:: about-feature-matrix.rst
+
+
+----
+
+
+
+
+
+.. note::
+
+    .. image:: images/icons/icon-docx.svg
+        :width: 40
+        :height: 40
+        :alt: DOCX icon
+
+    .. image:: images/icons/icon-xlsx.svg
+            :width: 40
+            :height: 40
+            :alt: XLSX icon
+
+    .. image:: images/icons/icon-pptx.svg
+            :width: 40
+            :height: 40
+            :alt: PPTX icon 
+
+    .. image:: images/icons/icon-hangul.svg
+            :width: 40
+            :height: 40
+            :alt: HWPX icon
+
+    A note about **Office** document types (DOCX, XLXS, PPTX) and **Hangul** documents (HWPX). These documents can be loaded into |PyMuPDF| and you will receive a :ref:`Document <Document>` object.
+
+    There are some caveats:
+
+    - we convert the input to **HTML** to layout the content.
+    - because of this the original page separation has gone.
+
+    When saving out the result any faithful representation of the original layout cannot be expected.
+
+    Therefore input files are mostly in a form that's useful for text extraction.
+
+    If faithful reproduction of layout is important, then consider using :ref:`PyMuPDF Office <pymupdf-office>`.
+
+
+----
+
+.. _About_PyMuPDF_Products_Comparison:
+
+PyMuPDF Products Comparison
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The following table illustrates what features the products offer:
+
+.. list-table:: PyMuPDF Products Comparison
+   :widths: 10 45 45
+   :header-rows: 1
+
+   * - 
+     - PyMuPDF
+     - PyMuPDF Office
+   * - **Input Documents**
+     - `PDF`, `XPS`, `EPUB`, `CBZ`, `MOBI`, `FB2`, `SVG`, `TXT`, `MD`, Images (*standard document types*)
+     - *as PyMuPDF* and:
+       `DOC`/`DOCX`, `XLS`/`XLSX`, `PPT`/`PPTX`, `HWP`/`HWPX`
+   * - **Output Documents**
+     - Can convert any input document to `PDF`, Markdown (`MD`), `JSON`,`TXT`,`SVG`, Image
+     - *as PyMuPDF*
+   * - **Page Analysis**
+     - Advanced Page Analysis with trained data for enhanced results
+     - *as PyMuPDF*
+   * - **Data extraction**
+     - Advanced data extraction including layout analysis with semantic understanding and enhanced bounding box data
+     - *as PyMuPDF*
+   * - **Table extraction**
+     - Advanced table extraction with cell structure, including support for merged cells and complex layouts
+     - *as PyMuPDF*
+   * - **Image extraction**
+     - Advanced detection and rendering of image areas on page saving them to disk or embedding in MD output
+     - *as PyMuPDF*
+   * - **Vector extraction**
+     - Superior detection of "picture" areas 
+     - *as PyMuPDF*
+   * - **Popular RAG Integrations** 
+     - Langchain, LlamaIndex
+     - *as PyMuPDF*
+   * - **OCR**
+     - Hybrid OCR based on page content analysis. OCR adapators for popular OCR engines available
+     - *as PyMuPDF*
+
+----
+
+.. _About_Performance:
+
+Performance
+-----------------------------------------------
+
+
+
+To benchmark |PyMuPDF| performance against a range of tasks a test suite with a fixed set of :ref:`8 PDFs with a total of 7,031 pages<Appendix4_Files_Used>` containing text & images is used to obtain performance timings.
+
+
+Here are current results, grouped by task:
+
+
+
+.. include:: about-performance.rst
+
+
+.. note::
+
+   For more detail regarding the methodology for these performance timings see: :ref:`Performance Comparison Methodology<Appendix4>`.
+
+
+
+
+.. _About_License:
+
+License and Copyright
+----------------------
+
+
+
+|PyMuPDF| and |MuPDF| are now available under both, open-source |AGPL| and commercial license agreements. Please read the full text of the |AGPL| license agreement, available in the distribution material (file COPYING) and `on the GNU license page <https://www.gnu.org/licenses/agpl-3.0.html>`_, to ensure that your use case complies with the guidelines of the license. If you determine you cannot meet the requirements of the |AGPL|, please contact `Artifex <https://artifex.com/contact/pymupdf-inquiry.php?utm_source=rtd-pymupdf&utm_medium=rtd&utm_content=inline-link>`_ for more information regarding a commercial license.
+
+.. raw:: html
+
+   <button id="licenseButton" class="cta orange" onclick="window.location='https://artifex.com/licensing?utm_source=rtd-pymupdf&utm_medium=rtd&utm_content=cta-button'">Find out more about Licensing</button>
+   <p></p>
+
+   <script>
+      let langC = document.getElementsByTagName('html')[0].getAttribute('lang');
+
+      if (langC=="ja") {
+         document.getElementById("licenseButton").innerHTML = "さらに詳しく";
+      }
+
+   </script>
+
+
+
+:title:`Artifex` is the exclusive commercial licensing agent for :title:`MuPDF`.
+
+:title:`Artifex`, the :title:`Artifex` logo, :title:`MuPDF`, and the :title:`MuPDF` logo are registered trademarks of :title:`Artifex Software Inc.`
+
+
+.. include:: version.rst
+
+
+.. include:: footer.rst

@@ -1,0 +1,1102 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta name="robots" content="noindex"><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Artifex" name="author" />
+<meta content="PyMuPDF is a high-performance Python library for data extraction, analysis, conversion &amp; manipulation of PDF (and other) documents." name="description" />
+<meta content="PDF Text Extraction, PDF Image Extraction, PDF Conversion, PDF Tables, PDF Splitting, PDF Creation, Pyodide, PyScript" name="keywords" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JZTN4VTL9M"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-JZTN4VTL9M');
+    </script>
+    <link rel="author" title="About these documents" href="about.html"><link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Xml" href="xml-class.html"><link rel="prev" title="Tools" href="tools.html">
+        <link rel="prefetch" href="_static/sidebar-logo-dark.svg" as="image">
+        <link rel="prefetch" href="_static/sidebar-logo-light.svg" as="image">
+
+    <link rel="shortcut icon" href="_static/PyMuPDF.ico"><!-- Generated with Sphinx 8.1.3 and Furo 2025.12.19 -->
+        <title>Widget - PyMuPDF documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=74643500" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #eeffcc;
+  --color-code-foreground: black;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">PyMuPDF  documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="_static/sidebar-logo-dark.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="_static/sidebar-logo-light.svg" alt="Dark Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">PyMuPDF  documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">About</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="about.html">Features Comparison</a></li>
+<li class="toctree-l1"><a class="reference internal" href="about.html#performance">Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="about.html#license-and-copyright">License and Copyright</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pymupdf-office/index.html">PyMuPDF Office</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rag.html">PyMuPDF, LLM &amp; RAG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="grounding.html">PyMuPDF &amp; Grounding</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="the-basics.html">The Basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ocr/index.html">OCR</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chunking/index.html">Chunking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="resources.html">Resources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq/index.html">FAQ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How to Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="how-to-open-a-file.html">Opening Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="converting-files.html">Converting Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="compressing-files.html">Compressing Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recipes-text.html">Text</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recipes-images.html">Images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recipes-annotations.html">Annotations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recipes-drawing-and-graphics.html">Drawing and Graphics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recipes-stories.html">Stories</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recipes-journalling.html">Journalling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recipes-multiprocessing.html">Multiprocessing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recipes-optional-content.html">Optional Content Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recipes-low-level-interfaces.html">Low-Level Interfaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recipes-common-issues-and-their-solutions.html">Common Issues and their Solutions</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="classes.html">Classes</a><input aria-label="Toggle navigation of Classes" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="annot.html">Annot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="archive-class.html">Archive</a></li>
+<li class="toctree-l2"><a class="reference internal" href="batch-result.html">BatchResult</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chunk-metadata.html">ChunkMetadata</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chunk.html">Chunk</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chunked-document.html">ChunkedDocument</a></li>
+<li class="toctree-l2"><a class="reference internal" href="colorspace.html">Colorspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="displaylist.html">DisplayList</a></li>
+<li class="toctree-l2"><a class="reference internal" href="document.html">Document</a></li>
+<li class="toctree-l2"><a class="reference internal" href="document-writer-class.html">DocumentWriter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="font.html">Font</a></li>
+<li class="toctree-l2"><a class="reference internal" href="identity.html">Identity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="irect.html">IRect</a></li>
+<li class="toctree-l2"><a class="reference internal" href="link.html">Link</a></li>
+<li class="toctree-l2"><a class="reference internal" href="linkdest.html">linkDest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outline.html">Outline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="page.html">Page</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pixmap.html">Pixmap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="point.html">Point</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quad.html">Quad</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rect.html">Rect</a></li>
+<li class="toctree-l2"><a class="reference internal" href="shape.html">Shape</a></li>
+<li class="toctree-l2"><a class="reference internal" href="story-class.html">Story</a></li>
+<li class="toctree-l2"><a class="reference internal" href="textpage.html">TextPage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="textwriter.html">TextWriter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tools.html">Tools</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Widget</a></li>
+<li class="toctree-l2"><a class="reference internal" href="xml-class.html">Xml</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="json-schema.html">JSON Schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algebra.html">Operator Algebra for Geometry Objects</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="lowlevel.html">Low Level Functions and Classes</a><input aria-label="Toggle navigation of Low Level Functions and Classes" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="functions.html">Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="device.html">Device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coop_low.html">Working together: DisplayList and TextPage</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vars.html">Constants and Enumerations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="colors.html">Color Database</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Integrations</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="langchain/index.html">PyMuPDF and Langchain</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Other</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="app1.html">Appendix 1: Details on Text Extraction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="app2.html">Appendix 2: Considerations on Embedded Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="app3.html">Appendix 3: Assorted Technical Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="app4.html">Appendix 4: Performance Comparison Methodology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changes.html">Change Log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="znames.html">Deprecated Names</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="_sources/widget.rst" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <style>
+
+    #searchAndLangugeHolder {
+        display:flex;
+        justify-content:space-between;
+        align-items: center;
+    }
+
+    #discordAndForumHolder {
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        margin-top:20px;
+    }
+
+    #languageToggle {
+        display: flex;
+        width:35%;
+        margin:8px 10px 0;
+    }
+
+    .forumLink {
+        display:flex;
+        align-items:baseline;
+        margin-top: -5px;
+        margin-left:10px;
+    }
+
+    #visit-pymupdf-io {
+        width:23%;
+        min-width:130px;
+        margin:8px 2% 0 0;
+    }
+
+    .sidebar-search-container.top {
+        width: 40%;
+    }
+
+    #button-select-en {
+        padding: 5px 10px;
+        background-color: #fff;
+        border: 1px solid #000;
+        border-radius: 10px 0 0 10px;
+        font-size: 14px;
+    }
+
+    #button-select-ja {
+        padding: 5px 10px;
+        background-color: #fff;
+        border: 1px solid #000;
+        border-radius: 0px;
+        border-left: 0;
+        font-size: 14px;
+    }
+
+    #button-select-ko {
+        padding: 5px 10px;
+        background-color: #fff;
+        border: 1px solid #000;
+        border-radius: 0px 10px 10px 0;
+        border-left: 0;
+        font-size: 14px;
+    }
+
+    #button-select-en, #button-select-ja, #button-select-ko, #button-select-en:hover, #button-select-ja:hover, #button-select-ko:hover   {
+        color: #fff;
+        text-decoration: none;
+    }
+
+    /* small screens */
+    @media all and (max-width : 768px)  {
+        #languageToggle {
+            width:50%;
+        }
+
+        .sidebar-search-container.top {
+            width: 50%;
+        }
+    }
+
+    @media all and (max-width : 700px)  {
+
+        #searchAndLangugeHolder, #discordAndForumHolder {
+            flex-direction: column;
+        }
+
+        #languageToggle {
+            width:100%;
+        }
+
+        .sidebar-search-container.top {
+            width: 100%;
+        }
+
+        .forumLink {
+            flex-direction: column;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+    }
+
+</style>
+
+<div id="searchAndLangugeHolder">
+    <button id="visit-pymupdf-io" class="cta orange" onclick="window.location='https://pymupdf.io?utm_source=rtd-pymupdf&utm_medium=rtd&utm_content=cta-button-header'">pymupdf.io</button>
+    <form id="headerSearchWidget" class="sidebar-search-container top" method="get" action="search.html" role="search">
+      <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+      <input type="hidden" name="check_keywords" value="yes">
+      <input type="hidden" name="area" value="default">
+    </form>
+    <div id="languageToggle">
+        <span><a id="button-select-en" href="javaScript:changeLanguage('en')">English</a></span>
+        <span><a id="button-select-ja" href="javaScript:changeLanguage('ja')">日本語</a></span>
+        <span><a id="button-select-ko" href="javaScript:changeLanguage('ko')">한국어</a></span>
+    </div>
+</div>
+
+<div id="discordAndForumHolder">
+    <div class="discordLink" style="display:flex;align-items:center;margin-top: 5px;">
+        <a href="https://artifex.com/discord/artifex/?utm_source=rtd-pymupdf&utm_medium=rtd&utm_content=cta-button-header id="findOnDiscord" target=_blank>Find <b>#pymupdf</b> on <b>Discord</b></a>
+        <a href="https://artifex.com/discord/artifex/?utm_source=rtd-pymupdf&utm_medium=rtd&utm_content=cta-button-header" target=_blank>
+            <div style="width:30px;height:30px;margin-left:5px;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127.14 96.36">
+                    <defs>
+                        <style>.discordLogoFill{fill:#5865f2;}</style>
+                    </defs>
+                    <g id="Discord_Logo" data-name="Discord Logo">
+                        <path class="discordLogoFill" d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
+                    </g>
+                </svg>
+            </div>
+        </a>
+    </div>
+    <div class="forumLink">
+        <div id="forumCTAText"></div><a id="winking-cow-link" style="font-weight: bold;" href="https://forum.mupdf.com?utm_source=rtd-pymupdf&utm_medium=rtd&utm_content=cta-button-header">Try our forum! <img alt="MuPDF Forum link logo" id="winking-cow-image" src="https://pymupdf.readthedocs.io/en/latest/_static/forum-logo.gif" width=38px height=auto /></a>
+    </div>
+</div>
+
+<script>
+    // highlightSelectedLanguage
+    var url_string = window.location.href;
+
+    if (document.getElementsByTagName('html')[0].getAttribute('lang')=="en") {
+        document.getElementById("button-select-en").style.backgroundColor = "#ff6600";
+        document.getElementById("button-select-ja").style.color = "#000";
+        document.getElementById("button-select-ko").style.color = "#000";
+    } else if (document.getElementsByTagName('html')[0].getAttribute('lang')=="ja") {
+        document.getElementById("button-select-ja").style.backgroundColor = "#ff6600";
+        document.getElementById("button-select-en").style.color = "#000";
+        document.getElementById("button-select-ko").style.color = "#000";
+    } else if (document.getElementsByTagName('html')[0].getAttribute('lang')=="ko") {
+        document.getElementById("button-select-ko").style.backgroundColor = "#ff6600";
+        document.getElementById("button-select-en").style.color = "#000";
+        document.getElementById("button-select-ja").style.color = "#000";
+    }
+
+
+    function changeLanguage(lang) {
+        var new_url;
+
+        if (lang == "en") {
+            new_url = url_string.replace(/\/(ko|ja)\//, "/en/");
+        } else if (lang == "ja") {
+            new_url = url_string.replace(/\/(ko|en)\//, "/ja/");
+        } else if (lang == "ko") {
+            new_url = url_string.replace(/\/(ja|en)\//, "/ko/");
+        }
+
+        window.location.replace(new_url);
+    }
+
+    // winking cow
+    const link = document.getElementById('winking-cow-link');
+    const img = document.getElementById('winking-cow-image');
+
+    link.addEventListener('mouseenter', function() {
+        img.src = 'https://pymupdf.readthedocs.io/en/latest/_static/forum-logo-wink.png';
+    });
+
+    link.addEventListener('mouseleave', function() {
+        img.src = 'https://pymupdf.readthedocs.io/en/latest/_static/forum-logo.gif';
+    });
+
+</script><section id="widget">
+<span id="id1"></span><h1>Widget<a class="headerlink" href="#widget" title="Link to this heading">¶</a></h1>
+<p><div style="width:100%; text-align:right"><b>This class is for PDF only.</b></div></p>
+<p>This class represents a PDF Form field “widget”. Widgets technically are a special case of PDF annotations, which allow users with limited permissions to enter information in a PDF. This is primarily used for filling out forms.</p>
+<p>Like annotations, widgets live on PDF pages. Similar to annotations, the first widget on a page is accessible via <a class="reference internal" href="page.html#Page.first_widget" title="Page.first_widget"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Page.first_widget</span></code></a> and subsequent widgets can be accessed via the <a class="reference internal" href="#Widget.next" title="Widget.next"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Widget.next</span></code></a> property.</p>
+<p>Like annotations, widgets also lose connection to their page when the page becomes unavailable, please see <a class="reference external" href="https://pymupdf.readthedocs.io/en/latest/app3.html#ensuring-consistency-of-important-objects-in-pymupdf">here</a> for details. This is relevant especially when updating the widget: this will fail if the original page object is no longer available.</p>
+<p><strong>Class API</strong></p>
+<dl class="py class">
+<dt class="sig sig-object py" id="Widget">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Widget</span></span><a class="headerlink" href="#Widget" title="Link to this definition">¶</a></dt>
+<dd><dl class="py method">
+<dt class="sig sig-object py" id="Widget.button_states">
+<span class="sig-name descname"><span class="pre">button_states</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Widget.button_states" title="Link to this definition">¶</a></dt>
+<dd><p><em>New in version 1.18.15</em></p>
+<blockquote>
+<div><p>Return the names of On / Off (i.e. selected / clicked or not) states a button field may have. While the ‘Off’ state usually is also named like so, the ‘On’ state is often given a name relating to the functional context, for example ‘Yes’, ‘Female’, etc.</p>
+<p>This method helps finding out the possible values of <a class="reference internal" href="#Widget.field_value" title="Widget.field_value"><code class="xref py py-attr docutils literal notranslate"><span class="pre">field_value</span></code></a> in these cases.</p>
+<dl class="field-list">
+<dt class="field-odd">returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>a dictionary with the names of ‘On’ and ‘Off’ for the <em>normal</em> and the <em>pressed-down</em> appearance of button widgets. The following example shows that the “selected” value is “Male”:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">field_name</span><span class="p">,</span> <span class="n">field</span><span class="o">.</span><span class="n">button_states</span><span class="p">())</span>
+<span class="go">Gender Second person {'down': ['Male', 'Off'], 'normal': ['Male', 'Off']}</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Widget.on_state">
+<span class="sig-name descname"><span class="pre">on_state</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Widget.on_state" title="Link to this definition">¶</a></dt>
+<dd><ul class="simple">
+<li><p>New in version 1.22.2</p></li>
+</ul>
+<blockquote>
+<div><p>Return the value of the “ON” state of check boxes and radio buttons. For check boxes this is always the value “Yes”. For radio buttons, this is the value to select / activate the button.</p>
+<dl class="field-list">
+<dt class="field-odd">returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the value that sets the button to “selected”. For non-checkbox, non-radiobutton fields, always <code class="xref any docutils literal notranslate"><span class="pre">None</span></code> is returned. For check boxes the return is <code class="xref any docutils literal notranslate"><span class="pre">True</span></code>. For radio buttons this is the value “Male” in the following example:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">widget</span><span class="o">.</span><span class="n">field_name</span><span class="p">,</span> <span class="n">widget</span><span class="o">.</span><span class="n">button_states</span><span class="p">())</span>
+<span class="go">Gender Second person {'down': ['Male', 'Off'], 'normal': ['Male', 'Off']}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">widget</span><span class="o">.</span><span class="n">on_state</span><span class="p">())</span>
+<span class="go">Male</span>
+</pre></div>
+</div>
+<p>To set check boxes or radio buttons to <code class="docutils literal notranslate"><span class="pre">True</span></code> or “selected”, the recommended method is the following:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">widget</span><span class="o">.</span><span class="n">field_value</span> <span class="o">=</span> <span class="n">widget</span><span class="o">.</span><span class="n">on_state</span><span class="p">()</span>  <span class="c1"># set the field to "selected"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">widget</span><span class="o">.</span><span class="n">field_value</span> <span class="o">==</span> <span class="n">widget</span><span class="o">.</span><span class="n">on_state</span><span class="p">()</span>  <span class="c1"># confirm</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Widget.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sync_flags</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Widget.update" title="Link to this definition">¶</a></dt>
+<dd><p>After any changes to a widget, this <strong>method must be used</strong> to reflect the changes in the PDF.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>sync_flags</strong> (<em>bool</em>) – if <code class="docutils literal notranslate"><span class="pre">True</span></code>, the widget’s <a class="reference internal" href="#Widget.field_flags" title="Widget.field_flags"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Widget.field_flags</span></code></a> are copied to the <code class="docutils literal notranslate"><span class="pre">Parent</span></code> object (if present) and all widgets named in its <code class="docutils literal notranslate"><span class="pre">Kids</span></code> array. This provides a convenient way to – for example – set all instances of the widget to read-only, no matter on which page they may occur <a class="footnote-reference brackets" href="#f1" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Widget.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Widget.reset" title="Link to this definition">¶</a></dt>
+<dd><p>Reset the field’s value to its default – if defined – or remove it. Do not forget to issue <a class="reference internal" href="#Widget.update" title="Widget.update"><code class="xref py py-meth docutils literal notranslate"><span class="pre">update()</span></code></a> afterwards.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Widget.next">
+<span class="sig-name descname"><span class="pre">next</span></span><a class="headerlink" href="#Widget.next" title="Link to this definition">¶</a></dt>
+<dd><p>Point to the next form field on the page. The last widget returns <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Widget.border_color">
+<span class="sig-name descname"><span class="pre">border_color</span></span><a class="headerlink" href="#Widget.border_color" title="Link to this definition">¶</a></dt>
+<dd><p>A list of up to 4 floats defining the field’s border color. Default value is <code class="docutils literal notranslate"><span class="pre">None</span></code> which causes border style and border width to be ignored.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Widget.border_style">
+<span class="sig-name descname"><span class="pre">border_style</span></span><a class="headerlink" href="#Widget.border_style" title="Link to this definition">¶</a></dt>
+<dd><p>A string defining the line style of the field’s border. See <a class="reference internal" href="annot.html#Annot.border" title="Annot.border"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Annot.border</span></code></a>. Default is “s” (“Solid”) – a continuous line. Only the first character (upper or lower case) will be regarded when creating a widget.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Widget.border_width">
+<span class="sig-name descname"><span class="pre">border_width</span></span><a class="headerlink" href="#Widget.border_width" title="Link to this definition">¶</a></dt>
+<dd><p>A float defining the width of the border line. Default is 1.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Widget.border_dashes">
+<span class="sig-name descname"><span class="pre">border_dashes</span></span><a class="headerlink" href="#Widget.border_dashes" title="Link to this definition">¶</a></dt>
+<dd><p>A list/tuple of integers defining the dash properties of the border line. This is only meaningful if <em>border_style == “D”</em> and <a class="reference internal" href="#Widget.border_color" title="Widget.border_color"><code class="xref py py-attr docutils literal notranslate"><span class="pre">border_color</span></code></a> is provided.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Widget.choice_values">
+<span class="sig-name descname"><span class="pre">choice_values</span></span><a class="headerlink" href="#Widget.choice_values" title="Link to this definition">¶</a></dt>
+<dd><p>Python sequence of strings defining the valid choices of list boxes and combo boxes. For these widget types, this property is mandatory and must contain at least two items. Ignored for other types.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Widget.field_name">
+<span class="sig-name descname"><span class="pre">field_name</span></span><a class="headerlink" href="#Widget.field_name" title="Link to this definition">¶</a></dt>
+<dd><p>A mandatory string defining the field’s name. If the name contains one or more colons “.” the field is considered to be a child of a parent field. If the parent field does not exist, it will be created automatically. If the (full) name already exists anywhere in the PDF, the widget will become a new child of the existing field.</p>
+<p>All widgets with the same name – whether or not a colon is part of it and independent of their position in the document – will share the same field value and the same field flags.</p>
+<p>See also <a class="reference internal" href="#widget"><span class="std std-ref">the relationship between form fields and widgets</span></a>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Widget.field_label">
+<span class="sig-name descname"><span class="pre">field_label</span></span><a class="headerlink" href="#Widget.field_label" title="Link to this definition">¶</a></dt>
+<dd><p>An optional string containing an “alternate” field name. Typically used for any notes, help on field usage, etc. Default is the field name.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Widget.field_value">
+<span class="sig-name descname"><span class="pre">field_value</span></span><a class="headerlink" href="#Widget.field_value" title="Link to this definition">¶</a></dt>
+<dd><p>The value of the field.</p>
+<p>If the field type is PDF_WIDGET_TYPE_RADIOBUTTON a value <strong>must</strong> be provided when creating the widget; it represents the “selected” state of the button in its group. The first button of a new group will be set to “selected”. Subsequent insertions of buttons with this name will automatically be set to “not selected”.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Widget.field_flags">
+<span class="sig-name descname"><span class="pre">field_flags</span></span><a class="headerlink" href="#Widget.field_flags" title="Link to this definition">¶</a></dt>
+<dd><p>An integer defining a large amount of properties of a field. Be careful when changing this attribute as this may change the field type.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Widget.field_type">
+<span class="sig-name descname"><span class="pre">field_type</span></span><a class="headerlink" href="#Widget.field_type" title="Link to this definition">¶</a></dt>
+<dd><p>A mandatory integer defining the field type. This is a value in the range of 0 to 6. It cannot be changed when updating the widget.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Widget.field_type_string">
+<span class="sig-name descname"><span class="pre">field_type_string</span></span><a class="headerlink" href="#Widget.field_type_string" title="Link to this definition">¶</a></dt>
+<dd><p>A string describing (and derived from) the field type.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Widget.fill_color">
+<span class="sig-name descname"><span class="pre">fill_color</span></span><a class="headerlink" href="#Widget.fill_color" title="Link to this definition">¶</a></dt>
+<dd><p>A list of up to 4 floats defining the field’s background color.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Widget.button_caption">
+<span class="sig-name descname"><span class="pre">button_caption</span></span><a class="headerlink" href="#Widget.button_caption" title="Link to this definition">¶</a></dt>
+<dd><p>The caption string of a button-type field.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Widget.is_signed">
+<span class="sig-name descname"><span class="pre">is_signed</span></span><a class="headerlink" href="#Widget.is_signed" title="Link to this definition">¶</a></dt>
+<dd><p>A bool indicating the signing status of a signature field, else <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Widget.rect">
+<span class="sig-name descname"><span class="pre">rect</span></span><a class="headerlink" href="#Widget.rect" title="Link to this definition">¶</a></dt>
+<dd><p>The rectangle containing the field.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Widget.text_color">
+<span class="sig-name descname"><span class="pre">text_color</span></span><a class="headerlink" href="#Widget.text_color" title="Link to this definition">¶</a></dt>
+<dd><p>A list of <strong>1, 3 or 4 floats</strong> defining the text color. Default value is black (<code class="xref any docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">0,</span> <span class="pre">0]</span></code>).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Widget.text_font">
+<span class="sig-name descname"><span class="pre">text_font</span></span><a class="headerlink" href="#Widget.text_font" title="Link to this definition">¶</a></dt>
+<dd><p>A string defining the font to be used. Default and replacement for invalid values is <em>“Helv”</em>. For valid font reference names see the table below.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Widget.text_fontsize">
+<span class="sig-name descname"><span class="pre">text_fontsize</span></span><a class="headerlink" href="#Widget.text_fontsize" title="Link to this definition">¶</a></dt>
+<dd><p>A float defining the text <a class="reference internal" href="glossary.html#fontsize" title="fontsize"><code class="xref py py-data docutils literal notranslate"><span class="pre">fontsize</span></code></a>. Default value is zero, which causes PDF viewer software to dynamically choose a size suitable for the annotation’s rectangle and text amount.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Widget.text_maxlen">
+<span class="sig-name descname"><span class="pre">text_maxlen</span></span><a class="headerlink" href="#Widget.text_maxlen" title="Link to this definition">¶</a></dt>
+<dd><p>An integer defining the maximum number of text characters. PDF viewers will (should) not accept a longer text.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Widget.text_type">
+<span class="sig-name descname"><span class="pre">text_type</span></span><a class="headerlink" href="#Widget.text_type" title="Link to this definition">¶</a></dt>
+<dd><p>An integer defining acceptable text types (e.g. numeric, date, time, etc.). For reference only for the time being – will be ignored when creating or updating widgets.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Widget.xref">
+<span class="sig-name descname"><span class="pre">xref</span></span><a class="headerlink" href="#Widget.xref" title="Link to this definition">¶</a></dt>
+<dd><p>The PDF <a class="reference internal" href="glossary.html#xref" title="xref"><code class="xref py py-data docutils literal notranslate"><span class="pre">xref</span></code></a> of the widget.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Widget.script">
+<span class="sig-name descname"><span class="pre">script</span></span><a class="headerlink" href="#Widget.script" title="Link to this definition">¶</a></dt>
+<dd><ul class="simple">
+<li><p>New in version 1.16.12</p></li>
+</ul>
+<p>JavaScript text (unicode) for an action associated with the widget, or <code class="docutils literal notranslate"><span class="pre">None</span></code>. This is the only script action supported for <strong>button type</strong> widgets.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Widget.script_stroke">
+<span class="sig-name descname"><span class="pre">script_stroke</span></span><a class="headerlink" href="#Widget.script_stroke" title="Link to this definition">¶</a></dt>
+<dd><ul class="simple">
+<li><p>New in version 1.16.12</p></li>
+</ul>
+<p>JavaScript text (unicode) to be performed when the user types a key-stroke into a text field or combo box or modifies the selection in a scrollable list box. This action can check the keystroke for validity and reject or modify it. <code class="docutils literal notranslate"><span class="pre">None</span></code> if not present.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Widget.script_format">
+<span class="sig-name descname"><span class="pre">script_format</span></span><a class="headerlink" href="#Widget.script_format" title="Link to this definition">¶</a></dt>
+<dd><ul class="simple">
+<li><p>New in version 1.16.12</p></li>
+</ul>
+<p>JavaScript text (unicode) to be performed before the field is formatted to display its current value. This action can modify the field’s value before formatting. <code class="docutils literal notranslate"><span class="pre">None</span></code> if not present.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Widget.script_change">
+<span class="sig-name descname"><span class="pre">script_change</span></span><a class="headerlink" href="#Widget.script_change" title="Link to this definition">¶</a></dt>
+<dd><ul class="simple">
+<li><p>New in version 1.16.12</p></li>
+</ul>
+<p>JavaScript text (unicode) to be performed when the field’s value is changed. This action can check the new value for validity. <code class="docutils literal notranslate"><span class="pre">None</span></code> if not present.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Widget.script_calc">
+<span class="sig-name descname"><span class="pre">script_calc</span></span><a class="headerlink" href="#Widget.script_calc" title="Link to this definition">¶</a></dt>
+<dd><ul class="simple">
+<li><p>New in version 1.16.12</p></li>
+</ul>
+<p>JavaScript text (unicode) to be performed to recalculate the value of this field when that of another field changes. <code class="docutils literal notranslate"><span class="pre">None</span></code> if not present.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Widget.script_blur">
+<span class="sig-name descname"><span class="pre">script_blur</span></span><a class="headerlink" href="#Widget.script_blur" title="Link to this definition">¶</a></dt>
+<dd><ul class="simple">
+<li><p>New in version 1.22.6</p></li>
+</ul>
+<p>JavaScript text (unicode) to be performed on losing the focus of this field. <code class="docutils literal notranslate"><span class="pre">None</span></code> if not present.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Widget.script_focus">
+<span class="sig-name descname"><span class="pre">script_focus</span></span><a class="headerlink" href="#Widget.script_focus" title="Link to this definition">¶</a></dt>
+<dd><ul class="simple">
+<li><p>New in version 1.22.6</p></li>
+</ul>
+<p>JavaScript text (unicode) to be performed on focusing this field. <code class="docutils literal notranslate"><span class="pre">None</span></code> if not present.</p>
+</dd></dl>
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ol class="arabic">
+<li><p>For <strong>adding</strong> or <strong>changing</strong> one of the above scripts,
+just put the appropriate JavaScript source code in the widget attribute.
+To <strong>remove</strong> a script, set the respective attribute to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p>Button fields only support <a class="reference internal" href="#Widget.script" title="Widget.script"><code class="xref py py-attr docutils literal notranslate"><span class="pre">script</span></code></a>.
+Other script entries will automatically be set to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p>It is worthwhile to look at
+<a class="reference external" href="https://experienceleague.adobe.com/docs/experience-manager-learn/assets/FormsAPIReference.pdf?lang=en">this</a>
+manual with lots of information about Adobe’s standard scripts for various field types.
+For example, if you want to add a text field representing a date,
+you may want to store the following scripts.
+They will ensure pattern-compatible date formats and display date pickers in supporting viewers:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">widget</span><span class="o">.</span><span class="n">script_format</span> <span class="o">=</span> <span class="s1">'AFDate_FormatEx("mm/dd/yyyy");'</span>
+<span class="n">widget</span><span class="o">.</span><span class="n">script_stroke</span> <span class="o">=</span> <span class="s1">'AFDate_KeystrokeEx("mm/dd/yyyy");'</span>
+</pre></div>
+</div>
+</li>
+</ol>
+</div>
+</dd></dl>
+
+<section id="standard-fonts-for-widgets">
+<h2>Standard Fonts for Widgets<a class="headerlink" href="#standard-fonts-for-widgets" title="Link to this heading">¶</a></h2>
+<p>Widgets use their own resources object <code class="docutils literal notranslate"><span class="pre">/DR</span></code>. A widget resources object must at least contain a <code class="docutils literal notranslate"><span class="pre">/Font</span></code> object. Widget fonts are independent from page fonts. We currently support the 14 PDF base fonts using the following fixed reference names, or any name of an already existing field font. When specifying a text font for new or changed widgets, <strong>either</strong> choose one in the first table column (upper and lower case supported), <strong>or</strong> one of the already existing form fonts. In the latter case, spelling must exactly match.</p>
+<p>To find out already existing field fonts, inspect the list <a class="reference internal" href="document.html#Document.FormFonts" title="Document.FormFonts"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Document.FormFonts</span></code></a>.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Reference</strong></p></th>
+<th class="head"><p><strong>Base14 Fontname</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CoBI</p></td>
+<td><p>Courier-BoldOblique</p></td>
+</tr>
+<tr class="row-odd"><td><p>CoBo</p></td>
+<td><p>Courier-Bold</p></td>
+</tr>
+<tr class="row-even"><td><p>CoIt</p></td>
+<td><p>Courier-Oblique</p></td>
+</tr>
+<tr class="row-odd"><td><p>Cour</p></td>
+<td><p>Courier</p></td>
+</tr>
+<tr class="row-even"><td><p>HeBI</p></td>
+<td><p>Helvetica-BoldOblique</p></td>
+</tr>
+<tr class="row-odd"><td><p>HeBo</p></td>
+<td><p>Helvetica-Bold</p></td>
+</tr>
+<tr class="row-even"><td><p>HeIt</p></td>
+<td><p>Helvetica-Oblique</p></td>
+</tr>
+<tr class="row-odd"><td><p>Helv</p></td>
+<td><p>Helvetica <strong>(default)</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>Symb</p></td>
+<td><p>Symbol</p></td>
+</tr>
+<tr class="row-odd"><td><p>TiBI</p></td>
+<td><p>Times-BoldItalic</p></td>
+</tr>
+<tr class="row-even"><td><p>TiBo</p></td>
+<td><p>Times-Bold</p></td>
+</tr>
+<tr class="row-odd"><td><p>TiIt</p></td>
+<td><p>Times-Italic</p></td>
+</tr>
+<tr class="row-even"><td><p>TiRo</p></td>
+<td><p>Times-Roman</p></td>
+</tr>
+<tr class="row-odd"><td><p>ZaDb</p></td>
+<td><p>ZapfDingbats</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>You are generally free to use any font for every widget. However, we recommend using <code class="docutils literal notranslate"><span class="pre">ZaDb</span></code> (“ZapfDingbats”) and <a class="reference internal" href="glossary.html#fontsize" title="fontsize"><code class="xref py py-data docutils literal notranslate"><span class="pre">fontsize</span></code></a> 0 for check boxes: typical viewers will put a correctly sized tickmark in the field’s rectangle, when it is clicked.</p>
+</section>
+<section id="supported-widget-types">
+<h2>Supported Widget Types<a class="headerlink" href="#supported-widget-types" title="Link to this heading">¶</a></h2>
+<p>PyMuPDF supports the creation and update of most widget types.</p>
+<ul class="simple">
+<li><p>text (<code class="xref any docutils literal notranslate"><span class="pre">PDF_WIDGET_TYPE_TEXT</span></code>)</p></li>
+<li><p>push button (<code class="xref any docutils literal notranslate"><span class="pre">PDF_WIDGET_TYPE_BUTTON</span></code>)</p></li>
+<li><p>check box (<code class="xref any docutils literal notranslate"><span class="pre">PDF_WIDGET_TYPE_CHECKBOX</span></code>)</p></li>
+<li><p>combo box (<code class="xref any docutils literal notranslate"><span class="pre">PDF_WIDGET_TYPE_COMBOBOX</span></code>)</p></li>
+<li><p>list box (<code class="xref any docutils literal notranslate"><span class="pre">PDF_WIDGET_TYPE_LISTBOX</span></code>)</p></li>
+<li><p>radio button (<code class="xref any docutils literal notranslate"><span class="pre">PDF_WIDGET_TYPE_RADIOBUTTON</span></code>): PyMuPDF supports the creation and update of Radio Button Groups (RBGs). Adding a radio button widget will <strong>create</strong> a Radio Button Group if the field name is new. If the field name already exists, the RBG will be <strong>extended</strong> <a class="footnote-reference brackets" href="#f2" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>.</p></li>
+<li><p>signature (<code class="xref any docutils literal notranslate"><span class="pre">PDF_WIDGET_TYPE_SIGNATURE</span></code>) <strong>read only</strong> – no update or creation of signatures and no signing support.</p></li>
+</ul>
+</section>
+<section id="the-relationship-between-form-fields-and-widgets">
+<h2>The Relationship between Form Fields and Widgets<a class="headerlink" href="#the-relationship-between-form-fields-and-widgets" title="Link to this heading">¶</a></h2>
+<p>A form field is a logical object in the document’s form field tree. It may have one or more widgets, which are the visual appearances of that field on one or more pages. A widget is therefore the page-bound instance of a form field.</p>
+<p>The connection between a widget and its form field is established through the widget’s <code class="docutils literal notranslate"><span class="pre">/Parent</span></code> entry, which references the form field. Conversely, the form field’s <code class="docutils literal notranslate"><span class="pre">/Kids</span></code> array contains references to all widgets that visually represent that field.</p>
+<p>Form fields themselves are not tied to any page; they exist solely in the document’s AcroForm hierarchy. Widgets, however, are page annotations and are always associated with a specific page.</p>
+<p>A single form field may be represented by multiple widgets. For example, a field may have one widget on page 1 and another on page 2 (or even multiple widgets on the same page). In this case, both widgets share the same form field as their parent. Changing the value of one widget automatically updates the value shown by all other widgets of that field.</p>
+</section>
+<section id="form-field-hierarchy">
+<h2>Form Field Hierarchy<a class="headerlink" href="#form-field-hierarchy" title="Link to this heading">¶</a></h2>
+<p>Form fields support hierarchical naming. A form field may have child fields, forming a logical structure. The hierarchy is defined by the <code class="docutils literal notranslate"><span class="pre">/Parent</span></code> entry of a child field, which references its parent field. The parent field’s <code class="docutils literal notranslate"><span class="pre">/Kids</span></code> array contains references to all its child fields.</p>
+<p>This hierarchy is reflected in the field’s name. For example, a field named “Address.Street” has a parent field “Address” and a child field “Street”. The parent may have additional children such as “Address.City” or “Address.ZipCode”.</p>
+</section>
+<section id="automatic-hierarchy-creation-via-dotted-names">
+<h2>Automatic Hierarchy Creation via Dotted Names<a class="headerlink" href="#automatic-hierarchy-creation-via-dotted-names" title="Link to this heading">¶</a></h2>
+<p>Using dots (“.”) in a widget’s <code class="xref py py-attr docutils literal notranslate"><span class="pre">field_name</span></code> automatically creates or updates the corresponding form field hierarchy. For example:</p>
+<ul class="simple">
+<li><p>Creating a widget named “Person.Name” creates or updates the form field “Person” and adds the widget as a child of “Person”.</p></li>
+<li><p>Creating a widget named “Person.Address” adds another child field under “Person”.</p></li>
+<li><p>Creating a widget named “Person.MaritalStatus” adds yet another child field.</p></li>
+</ul>
+<p>In all cases, the widget becomes the visual representation of the terminal field in the hierarchy.</p>
+<p>This mechanism allows complex information structures to be expressed naturally within a PDF form.</p>
+<p class="rubric">Footnotes</p>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="f1" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">1</a><span class="fn-bracket">]</span></span>
+<p>Among other purposes, <code class="docutils literal notranslate"><span class="pre">Parent</span></code> objects are also used to support multiple occurrences of a field (on the same or on different pages). The <code class="docutils literal notranslate"><span class="pre">Kids</span></code> array in the <code class="docutils literal notranslate"><span class="pre">Parent</span></code> contains the cross references of all widgets that are “aliases” of the same field. Whenever the field value of one “kid” is changed, all kids are immediately updated too.</p>
+</aside>
+<aside class="footnote brackets" id="f2" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">2</a><span class="fn-bracket">]</span></span>
+<p>Radio Button Groups (RBGs) exist in three distinct technical forms. Remember that it is the Radio Button <strong>Group</strong> that represents the <em>Form Field</em> -— the individual radio button widgets represent the possible “values” of that field.</p>
+<ol class="arabic simple">
+<li><p><strong>RBGs with a ``/Kids`` array:</strong>
+The radio button widgets appear as children of a single Form Field and each widget contains a backward pointer (<code class="docutils literal notranslate"><span class="pre">/Parent</span></code>) to that field. This is the standard, specification-compliant structure, and is fully supported.</p></li>
+<li><p><strong>“Flat” RBGs:</strong>
+Multiple radio button widgets share the same <strong>field name</strong> but they have no <code class="docutils literal notranslate"><span class="pre">/Parent</span></code> pointer, and there is no Form Field with a <code class="docutils literal notranslate"><span class="pre">/Kids</span></code> array. Exactly one of these widgets appears in the global <code class="docutils literal notranslate"><span class="pre">/AcroForm/Fields</span></code> array. This variant is not directly supported, but it can be detected and converted to the standard format 1. by using <a class="reference internal" href="page.html#Page.repair_flat_rbgs" title="Page.repair_flat_rbgs"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Page.repair_flat_rbgs()</span></code></a>.</p></li>
+<li><p><strong>JavaScript-defined RBGs:</strong>
+Multiple radio button widgets have different field names and no structural relationship in the PDF. Their grouping is established solely through JavaScript code embedded in the widgets. Detecting this variant requires parsing all JavaScript associated with radio buttons, which is planned for a future version.</p></li>
+</ol>
+</aside>
+</aside>
+<hr class="docutils" id="documentation-footer" />
+<p style="color:#999" id="footerDisclaimer">This software is provided AS-IS with no warranty, either express or implied. This software is distributed under license and may not be copied, modified or distributed except as expressly authorized under the terms of that license. Refer to licensing information at <a href="https://www.artifex.com?utm_source=rtd-pymupdf&utm_medium=rtd&utm_content=footer-link">artifex.com</a> or contact Artifex Software Inc., 39 Mesa Street, Suite 108A, San Francisco CA 94129, United States for further information.</p>
+
+<script>
+
+   let docLanguage = document.getElementsByTagName('html')[0].getAttribute('lang');
+
+   function getHeaderAndFooterTranslation(str) {
+       if (docLanguage == "ja") {
+           if (str == "Find <b>#pymupdf</b> on <b>Discord</b>") {
+               return "<b>Discord</b>の <b>#pymupdf</b> を見つける";
+           } else if (str == "Have a<b>&nbsp;question</b>? Need some<b>&nbsp;answers</b>?&nbsp;") {
+               return "質問がありますか？答えが必要ですか？";
+           }
+           else if (str == "This software is provided AS-IS with no warranty, either express or implied. This software is distributed under license and may not be copied, modified or distributed except as expressly authorized under the terms of that license. Refer to licensing information at <a href='https://www.artifex.com?utm_source=rtd-pymupdf&utm_medium=rtd&utm_content=footer-link'>artifex.com</a> or contact Artifex Software Inc., 39 Mesa Street, Suite 108A, San Francisco CA 94129, United States for further information.") {
+
+               return "このソフトウェアは無保証で提供されており、明示または黙示を問わず、いかなる保証もありません。このソフトウェアはライセンスの下で配布され、ライセンスの条件に明示的に許可されている場合を除き、コピー、変更、または配布してはなりません。ライセンシング情報については、<a href='https://www.artifex.com?utm_source=rtd-pymupdf&utm_medium=rtd&utm_content=footer-link'>artifex.com</a>でライセンス情報を参照するか、アメリカ合衆国カリフォルニア州サンフランシスコのArtifex Software Inc. までお問い合わせください。"
+
+           }
+       } else if (docLanguage == "ko") {
+           if (str == "Find <b>#pymupdf</b> on <b>Discord</b>") {
+               return "<b>Discord</b> 에서 <b>#pymupdf</b> 찾기";
+           } else if (str == "Have a <b>&nbsp;question</b>? Need some <b>&nbsp;answers</b>?&nbsp;") {
+               return "<b>&nbsp;질문</b>이 있으신가요? <b>&nbsp;답변</b>이 필요하신가요?&nbsp;";
+           }
+           else if (str == "This software is provided AS-IS with no warranty, either express or implied. This software is distributed under license and may not be copied, modified or distributed except as expressly authorized under the terms of that license. Refer to licensing information at <a href='https://www.artifex.com?utm_source=rtd-pymupdf&utm_medium=rtd&utm_content=footer-link'>artifex.com</a> or contact Artifex Software Inc., 39 Mesa Street, Suite 108A, San Francisco CA 94129, United States for further information.") {
+               return "이 소프트웨어는 명시적이든 묵시적이든 어떠한 보증도 없이 있는 그대로 제공됩니다. 이 소프트웨어는 라이선스에 따라 배포되며, 해당 라이선스 조건에 명시적으로 승인된 경우를 제외하고는 복사, 수정 또는 배포할 수 없습니다. 라이선스 정보는 <a href='https://www.artifex.com?utm_source=rtd-pymupdf&utm_medium=rtd&utm_content=footer-link'>artifex.com</a> 에서 참조하거나, 미국 캘리포니아주 샌프란시스코 Mesa Street 39, Suite 108A 소재 Artifex Software Inc. 에 문의하시기 바랍니다."
+           }
+       }
+
+       return str;
+   }
+
+   document.getElementById("findOnDiscord").innerHTML = getHeaderAndFooterTranslation("Find <b>#pymupdf</b> on <b>Discord</b>");
+   document.getElementById("forumCTAText").innerHTML = getHeaderAndFooterTranslation("Have a<b>&nbsp;question</b>? Need some<b>&nbsp;answers</b>?&nbsp;");
+   document.getElementById("footerDisclaimer").innerHTML = getHeaderAndFooterTranslation("This software is provided AS-IS with no warranty, either express or implied. This software is distributed under license and may not be copied, modified or distributed except as expressly authorized under the terms of that license. Refer to licensing information at <a href='https://www.artifex.com?utm_source=rtd-pymupdf&utm_medium=rtd&utm_content=footer-link'>artifex.com</a> or contact Artifex Software Inc., 39 Mesa Street, Suite 108A, San Francisco CA 94129, United States for further information.");
+
+
+   // more translation for admonition-title as the in-built translation isn't great, needs: 注釈 -> 注
+   if (docLanguage == "ja") {
+       const collection = document.getElementsByClassName("admonition-title");
+       for (var i=0;i<collection.length;i++) {
+           collection[i].innerHTML = "注";
+       }
+   }
+
+
+</script><p class="footer-version">This documentation covers all versions up to 2.2.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="xml-class.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Xml</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="tools.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Tools</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2015-2026, Artifex
+            </div>
+            Made with 
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            <div class="last-updated">
+              Last updated on 05. Dec 2026</div>
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Widget</a><ul>
+<li><a class="reference internal" href="#Widget"><code class="docutils literal notranslate"><span class="pre">Widget</span></code></a><ul>
+<li><a class="reference internal" href="#Widget.button_states"><code class="docutils literal notranslate"><span class="pre">Widget.button_states()</span></code></a></li>
+<li><a class="reference internal" href="#Widget.on_state"><code class="docutils literal notranslate"><span class="pre">Widget.on_state()</span></code></a></li>
+<li><a class="reference internal" href="#Widget.update"><code class="docutils literal notranslate"><span class="pre">Widget.update()</span></code></a></li>
+<li><a class="reference internal" href="#Widget.reset"><code class="docutils literal notranslate"><span class="pre">Widget.reset()</span></code></a></li>
+<li><a class="reference internal" href="#Widget.next"><code class="docutils literal notranslate"><span class="pre">Widget.next</span></code></a></li>
+<li><a class="reference internal" href="#Widget.border_color"><code class="docutils literal notranslate"><span class="pre">Widget.border_color</span></code></a></li>
+<li><a class="reference internal" href="#Widget.border_style"><code class="docutils literal notranslate"><span class="pre">Widget.border_style</span></code></a></li>
+<li><a class="reference internal" href="#Widget.border_width"><code class="docutils literal notranslate"><span class="pre">Widget.border_width</span></code></a></li>
+<li><a class="reference internal" href="#Widget.border_dashes"><code class="docutils literal notranslate"><span class="pre">Widget.border_dashes</span></code></a></li>
+<li><a class="reference internal" href="#Widget.choice_values"><code class="docutils literal notranslate"><span class="pre">Widget.choice_values</span></code></a></li>
+<li><a class="reference internal" href="#Widget.field_name"><code class="docutils literal notranslate"><span class="pre">Widget.field_name</span></code></a></li>
+<li><a class="reference internal" href="#Widget.field_label"><code class="docutils literal notranslate"><span class="pre">Widget.field_label</span></code></a></li>
+<li><a class="reference internal" href="#Widget.field_value"><code class="docutils literal notranslate"><span class="pre">Widget.field_value</span></code></a></li>
+<li><a class="reference internal" href="#Widget.field_flags"><code class="docutils literal notranslate"><span class="pre">Widget.field_flags</span></code></a></li>
+<li><a class="reference internal" href="#Widget.field_type"><code class="docutils literal notranslate"><span class="pre">Widget.field_type</span></code></a></li>
+<li><a class="reference internal" href="#Widget.field_type_string"><code class="docutils literal notranslate"><span class="pre">Widget.field_type_string</span></code></a></li>
+<li><a class="reference internal" href="#Widget.fill_color"><code class="docutils literal notranslate"><span class="pre">Widget.fill_color</span></code></a></li>
+<li><a class="reference internal" href="#Widget.button_caption"><code class="docutils literal notranslate"><span class="pre">Widget.button_caption</span></code></a></li>
+<li><a class="reference internal" href="#Widget.is_signed"><code class="docutils literal notranslate"><span class="pre">Widget.is_signed</span></code></a></li>
+<li><a class="reference internal" href="#Widget.rect"><code class="docutils literal notranslate"><span class="pre">Widget.rect</span></code></a></li>
+<li><a class="reference internal" href="#Widget.text_color"><code class="docutils literal notranslate"><span class="pre">Widget.text_color</span></code></a></li>
+<li><a class="reference internal" href="#Widget.text_font"><code class="docutils literal notranslate"><span class="pre">Widget.text_font</span></code></a></li>
+<li><a class="reference internal" href="#Widget.text_fontsize"><code class="docutils literal notranslate"><span class="pre">Widget.text_fontsize</span></code></a></li>
+<li><a class="reference internal" href="#Widget.text_maxlen"><code class="docutils literal notranslate"><span class="pre">Widget.text_maxlen</span></code></a></li>
+<li><a class="reference internal" href="#Widget.text_type"><code class="docutils literal notranslate"><span class="pre">Widget.text_type</span></code></a></li>
+<li><a class="reference internal" href="#Widget.xref"><code class="docutils literal notranslate"><span class="pre">Widget.xref</span></code></a></li>
+<li><a class="reference internal" href="#Widget.script"><code class="docutils literal notranslate"><span class="pre">Widget.script</span></code></a></li>
+<li><a class="reference internal" href="#Widget.script_stroke"><code class="docutils literal notranslate"><span class="pre">Widget.script_stroke</span></code></a></li>
+<li><a class="reference internal" href="#Widget.script_format"><code class="docutils literal notranslate"><span class="pre">Widget.script_format</span></code></a></li>
+<li><a class="reference internal" href="#Widget.script_change"><code class="docutils literal notranslate"><span class="pre">Widget.script_change</span></code></a></li>
+<li><a class="reference internal" href="#Widget.script_calc"><code class="docutils literal notranslate"><span class="pre">Widget.script_calc</span></code></a></li>
+<li><a class="reference internal" href="#Widget.script_blur"><code class="docutils literal notranslate"><span class="pre">Widget.script_blur</span></code></a></li>
+<li><a class="reference internal" href="#Widget.script_focus"><code class="docutils literal notranslate"><span class="pre">Widget.script_focus</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#standard-fonts-for-widgets">Standard Fonts for Widgets</a></li>
+<li><a class="reference internal" href="#supported-widget-types">Supported Widget Types</a></li>
+<li><a class="reference internal" href="#the-relationship-between-form-fields-and-widgets">The Relationship between Form Fields and Widgets</a></li>
+<li><a class="reference internal" href="#form-field-hierarchy">Form Field Hierarchy</a></li>
+<li><a class="reference internal" href="#automatic-hierarchy-creation-via-dotted-names">Automatic Hierarchy Creation via Dotted Names</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=b4921303"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    </body>
+</html>

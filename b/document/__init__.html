@@ -1,0 +1,967 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta name="robots" content="noindex"><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Artifex" name="author" />
+<meta content="PyMuPDF is a high-performance Python library for data extraction, analysis, conversion &amp; manipulation of PDF (and other) documents." name="description" />
+<meta content="PDF Text Extraction, PDF Image Extraction, PDF Conversion, PDF Tables, PDF Splitting, PDF Creation, Pyodide, PyScript" name="keywords" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JZTN4VTL9M"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-JZTN4VTL9M');
+    </script>
+    <link rel="author" title="About these documents" href="../about.html"><link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Document.get_oc" href="get_oc.html"><link rel="prev" title="Document" href="../document.html">
+        <link rel="prefetch" href="../_static/sidebar-logo-dark.svg" as="image">
+        <link rel="prefetch" href="../_static/sidebar-logo-light.svg" as="image">
+
+    <link rel="shortcut icon" href="../_static/PyMuPDF.ico"><!-- Generated with Sphinx 8.1.3 and Furo 2025.12.19 -->
+        <title>Document.__init__ - PyMuPDF documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=74643500" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #eeffcc;
+  --color-code-foreground: black;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">PyMuPDF  documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../_static/sidebar-logo-dark.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../_static/sidebar-logo-light.svg" alt="Dark Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">PyMuPDF  documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">About</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about.html">Features Comparison</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about.html#performance">Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about.html#license-and-copyright">License and Copyright</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pymupdf-office/index.html">PyMuPDF Office</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rag.html">PyMuPDF, LLM &amp; RAG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../grounding.html">PyMuPDF &amp; Grounding</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../the-basics.html">The Basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ocr/index.html">OCR</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chunking/index.html">Chunking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../resources.html">Resources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq/index.html">FAQ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How to Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../how-to-open-a-file.html">Opening Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../converting-files.html">Converting Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compressing-files.html">Compressing Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../recipes-text.html">Text</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../recipes-images.html">Images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../recipes-annotations.html">Annotations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../recipes-drawing-and-graphics.html">Drawing and Graphics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../recipes-stories.html">Stories</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../recipes-journalling.html">Journalling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../recipes-multiprocessing.html">Multiprocessing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../recipes-optional-content.html">Optional Content Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../recipes-low-level-interfaces.html">Low-Level Interfaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../recipes-common-issues-and-their-solutions.html">Common Issues and their Solutions</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../classes.html">Classes</a><input aria-label="Toggle navigation of Classes" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../annot.html">Annot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../archive-class.html">Archive</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../batch-result.html">BatchResult</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chunk-metadata.html">ChunkMetadata</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chunk.html">Chunk</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chunked-document.html">ChunkedDocument</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../colorspace.html">Colorspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../displaylist.html">DisplayList</a></li>
+<li class="toctree-l2 current has-children"><a class="reference internal" href="../document.html">Document</a><input aria-label="Toggle navigation of Document" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3 current current-page"><a class="current reference internal" href="#">Document.__init__</a></li>
+<li class="toctree-l3"><a class="reference internal" href="get_oc.html">Document.get_oc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="set_oc.html">Document.set_oc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="get_layers.html">Document.get_layers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="add_layer.html">Document.add_layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="switch_layer.html">Document.switch_layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="to_markdown.html">Document.to_markdown</a></li>
+<li class="toctree-l3"><a class="reference internal" href="to_chunks.html">Document.to_chunks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="to_json.html">Document.to_json</a></li>
+<li class="toctree-l3"><a class="reference internal" href="to_text.html">Document.to_text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="add_ocg.html">Document.add_ocg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="set_ocmd.html">Document.set_ocmd</a></li>
+<li class="toctree-l3"><a class="reference internal" href="get_ocmd.html">Document.get_ocmd</a></li>
+<li class="toctree-l3"><a class="reference internal" href="get_layer.html">Document.get_layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="set_layer.html">Document.set_layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="get_ocgs.html">Document.get_ocgs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="layer_ui_configs.html">Document.layer_ui_configs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="set_layer_ui_config.html">Document.set_layer_ui_config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="authenticate.html">Document.authenticate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="get_page_numbers.html">Document.get_page_numbers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="get_page_labels.html">Document.get_page_labels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="set_page_labels.html">Document.set_page_labels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="make_bookmark.html">Document.make_bookmark</a></li>
+<li class="toctree-l3"><a class="reference internal" href="find_bookmark.html">Document.find_bookmark</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_page_count.html">Document.chapter_page_count</a></li>
+<li class="toctree-l3"><a class="reference internal" href="next_location.html">Document.next_location</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prev_location.html">Document.prev_location</a></li>
+<li class="toctree-l3"><a class="reference internal" href="load_page.html">Document.load_page</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rewrite_images.html">Document.rewrite_images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="recolor.html">Document.recolor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reload_page.html">Document.reload_page</a></li>
+<li class="toctree-l3"><a class="reference internal" href="resolve_names.html">Document.resolve_names</a></li>
+<li class="toctree-l3"><a class="reference internal" href="page_cropbox.html">Document.page_cropbox</a></li>
+<li class="toctree-l3"><a class="reference internal" href="page_xref.html">Document.page_xref</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pages.html">Document.pages</a></li>
+<li class="toctree-l3"><a class="reference internal" href="convert_to_pdf.html">Document.convert_to_pdf</a></li>
+<li class="toctree-l3"><a class="reference internal" href="get_toc.html">Document.get_toc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xref_get_keys.html">Document.xref_get_keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xref_get_key.html">Document.xref_get_key</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xref_set_key.html">Document.xref_set_key</a></li>
+<li class="toctree-l3"><a class="reference internal" href="get_page_pixmap.html">Document.get_page_pixmap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="get_page_xobjects.html">Document.get_page_xobjects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="get_page_images.html">Document.get_page_images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="get_page_fonts.html">Document.get_page_fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="get_page_text.html">Document.get_page_text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="layout.html">Document.layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="select.html">Document.select</a></li>
+<li class="toctree-l3"><a class="reference internal" href="set_metadata.html">Document.set_metadata</a></li>
+<li class="toctree-l3"><a class="reference internal" href="get_xml_metadata.html">Document.get_xml_metadata</a></li>
+<li class="toctree-l3"><a class="reference internal" href="set_xml_metadata.html">Document.set_xml_metadata</a></li>
+<li class="toctree-l3"><a class="reference internal" href="set_pagelayout.html">Document.set_pagelayout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="set_pagemode.html">Document.set_pagemode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="set_markinfo.html">Document.set_markinfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="set_toc.html">Document.set_toc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="outline_xref.html">Document.outline_xref</a></li>
+<li class="toctree-l3"><a class="reference internal" href="del_toc_item.html">Document.del_toc_item</a></li>
+<li class="toctree-l3"><a class="reference internal" href="set_toc_item.html">Document.set_toc_item</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bake.html">Document.bake</a></li>
+<li class="toctree-l3"><a class="reference internal" href="can_save_incrementally.html">Document.can_save_incrementally</a></li>
+<li class="toctree-l3"><a class="reference internal" href="repair.html">Document.repair</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scrub.html">Document.scrub</a></li>
+<li class="toctree-l3"><a class="reference internal" href="save.html">Document.save</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ez_save.html">Document.ez_save</a></li>
+<li class="toctree-l3"><a class="reference internal" href="saveIncr.html">Document.saveIncr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tobytes.html">Document.tobytes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="search_page_for.html">Document.search_page_for</a></li>
+<li class="toctree-l3"><a class="reference internal" href="insert_pdf.html">Document.insert_pdf</a></li>
+<li class="toctree-l3"><a class="reference internal" href="insert_file.html">Document.insert_file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="new_page.html">Document.new_page</a></li>
+<li class="toctree-l3"><a class="reference internal" href="insert_page.html">Document.insert_page</a></li>
+<li class="toctree-l3"><a class="reference internal" href="delete_page.html">Document.delete_page</a></li>
+<li class="toctree-l3"><a class="reference internal" href="delete_pages.html">Document.delete_pages</a></li>
+<li class="toctree-l3"><a class="reference internal" href="copy_page.html">Document.copy_page</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fullcopy_page.html">Document.fullcopy_page</a></li>
+<li class="toctree-l3"><a class="reference internal" href="move_page.html">Document.move_page</a></li>
+<li class="toctree-l3"><a class="reference internal" href="need_appearances.html">Document.need_appearances</a></li>
+<li class="toctree-l3"><a class="reference internal" href="get_sigflags.html">Document.get_sigflags</a></li>
+<li class="toctree-l3"><a class="reference internal" href="embfile_add.html">Document.embfile_add</a></li>
+<li class="toctree-l3"><a class="reference internal" href="embfile_count.html">Document.embfile_count</a></li>
+<li class="toctree-l3"><a class="reference internal" href="embfile_get.html">Document.embfile_get</a></li>
+<li class="toctree-l3"><a class="reference internal" href="embfile_del.html">Document.embfile_del</a></li>
+<li class="toctree-l3"><a class="reference internal" href="embfile_info.html">Document.embfile_info</a></li>
+<li class="toctree-l3"><a class="reference internal" href="embfile_names.html">Document.embfile_names</a></li>
+<li class="toctree-l3"><a class="reference internal" href="embfile_upd.html">Document.embfile_upd</a></li>
+<li class="toctree-l3"><a class="reference internal" href="close.html">Document.close</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xref_object.html">Document.xref_object</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pdf_catalog.html">Document.pdf_catalog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pdf_trailer.html">Document.pdf_trailer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xref_stream.html">Document.xref_stream</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xref_stream_raw.html">Document.xref_stream_raw</a></li>
+<li class="toctree-l3"><a class="reference internal" href="update_object.html">Document.update_object</a></li>
+<li class="toctree-l3"><a class="reference internal" href="update_stream.html">Document.update_stream</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xref_copy.html">Document.xref_copy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="extract_image.html">Document.extract_image</a></li>
+<li class="toctree-l3"><a class="reference internal" href="extract_font.html">Document.extract_font</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xref_xml_metadata.html">Document.xref_xml_metadata</a></li>
+<li class="toctree-l3"><a class="reference internal" href="has_links.html">Document.has_links</a></li>
+<li class="toctree-l3"><a class="reference internal" href="has_annots.html">Document.has_annots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="subset_fonts.html">Document.subset_fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="journal_enable.html">Document.journal_enable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="journal_start_op.html">Document.journal_start_op</a></li>
+<li class="toctree-l3"><a class="reference internal" href="journal_stop_op.html">Document.journal_stop_op</a></li>
+<li class="toctree-l3"><a class="reference internal" href="journal_position.html">Document.journal_position</a></li>
+<li class="toctree-l3"><a class="reference internal" href="journal_op_name.html">Document.journal_op_name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="journal_can_do.html">Document.journal_can_do</a></li>
+<li class="toctree-l3"><a class="reference internal" href="journal_undo.html">Document.journal_undo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="journal_redo.html">Document.journal_redo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="journal_save.html">Document.journal_save</a></li>
+<li class="toctree-l3"><a class="reference internal" href="journal_load.html">Document.journal_load</a></li>
+<li class="toctree-l3"><a class="reference internal" href="save_snapshot.html">Document.save_snapshot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="apply_css.html">Document.apply_css</a></li>
+<li class="toctree-l3"><a class="reference internal" href="outline.html">Document.outline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="is_closed.html">Document.is_closed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="is_dirty.html">Document.is_dirty</a></li>
+<li class="toctree-l3"><a class="reference internal" href="is_pdf.html">Document.is_pdf</a></li>
+<li class="toctree-l3"><a class="reference internal" href="is_form_pdf.html">Document.is_form_pdf</a></li>
+<li class="toctree-l3"><a class="reference internal" href="is_reflowable.html">Document.is_reflowable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="is_repaired.html">Document.is_repaired</a></li>
+<li class="toctree-l3"><a class="reference internal" href="is_fast_webaccess.html">Document.is_fast_webaccess</a></li>
+<li class="toctree-l3"><a class="reference internal" href="markinfo.html">Document.markinfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pagemode.html">Document.pagemode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pagelayout.html">Document.pagelayout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="version_count.html">Document.version_count</a></li>
+<li class="toctree-l3"><a class="reference internal" href="needs_pass.html">Document.needs_pass</a></li>
+<li class="toctree-l3"><a class="reference internal" href="is_encrypted.html">Document.is_encrypted</a></li>
+<li class="toctree-l3"><a class="reference internal" href="permissions.html">Document.permissions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="metadata.html">Document.metadata</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../document-writer-class.html">DocumentWriter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../font.html">Font</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../identity.html">Identity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../irect.html">IRect</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../link.html">Link</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../linkdest.html">linkDest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../matrix.html">Matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../outline.html">Outline</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../page.html">Page</a><input aria-label="Toggle navigation of Page" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../page/bound.html">Page.bound</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/add_caret_annot.html">Page.add_caret_annot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/add_text_annot.html">Page.add_text_annot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/add_freetext_annot.html">Page.add_freetext_annot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/add_file_annot.html">Page.add_file_annot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/add_ink_annot.html">Page.add_ink_annot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/add_line_annot.html">Page.add_line_annot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/add_rect_annot.html">Page.add_rect_annot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/add_circle_annot.html">Page.add_circle_annot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/add_redact_annot.html">Page.add_redact_annot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/apply_redactions.html">Page.apply_redactions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/add_polyline_annot.html">Page.add_polyline_annot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/add_polygon_annot.html">Page.add_polygon_annot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/add_underline_annot.html">Page.add_underline_annot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/add_strikeout_annot.html">Page.add_strikeout_annot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/add_squiggly_annot.html">Page.add_squiggly_annot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/add_highlight_annot.html">Page.add_highlight_annot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/cluster_drawings.html">Page.cluster_drawings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/find_tables.html">Page.find_tables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/add_stamp_annot.html">Page.add_stamp_annot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/add_widget.html">Page.add_widget</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/delete_annot.html">Page.delete_annot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/delete_widget.html">Page.delete_widget</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/delete_link.html">Page.delete_link</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/insert_link.html">Page.insert_link</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/update_link.html">Page.update_link</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/get_label.html">Page.get_label</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/get_links.html">Page.get_links</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/links.html">Page.links</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/annots.html">Page.annots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/repair_flat_rbgs.html">Page.repair_flat_rbgs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/widgets.html">Page.widgets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/write_text.html">Page.write_text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/insert_text.html">Page.insert_text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/insert_textbox.html">Page.insert_textbox</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/insert_htmlbox.html">Page.insert_htmlbox</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/draw_line.html">Page.draw_line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/draw_zigzag.html">Page.draw_zigzag</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/draw_squiggle.html">Page.draw_squiggle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/draw_circle.html">Page.draw_circle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/draw_oval.html">Page.draw_oval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/draw_sector.html">Page.draw_sector</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/draw_polyline.html">Page.draw_polyline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/draw_bezier.html">Page.draw_bezier</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/draw_curve.html">Page.draw_curve</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/draw_rect.html">Page.draw_rect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/draw_quad.html">Page.draw_quad</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/insert_font.html">Page.insert_font</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/insert_image.html">Page.insert_image</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/replace_image.html">Page.replace_image</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/delete_image.html">Page.delete_image</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/get_text.html">Page.get_text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/get_textbox.html">Page.get_textbox</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/get_textpage.html">Page.get_textpage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/get_textpage_ocr.html">Page.get_textpage_ocr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/get_drawings.html">Page.get_drawings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/get_cdrawings.html">Page.get_cdrawings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/get_fonts.html">Page.get_fonts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/get_images.html">Page.get_images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/get_image_info.html">Page.get_image_info</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/get_xobjects.html">Page.get_xobjects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/get_image_rects.html">Page.get_image_rects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/get_image_bbox.html">Page.get_image_bbox</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/get_svg_image.html">Page.get_svg_image</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/get_pixmap.html">Page.get_pixmap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/annot_names.html">Page.annot_names</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/annot_xrefs.html">Page.annot_xrefs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/load_annot.html">Page.load_annot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/load_widget.html">Page.load_widget</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/load_links.html">Page.load_links</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/set_rotation.html">Page.set_rotation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/recolor.html">Page.recolor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/clip_to_rect.html">Page.clip_to_rect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/remove_rotation.html">Page.remove_rotation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/show_pdf_page.html">Page.show_pdf_page</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/new_shape.html">Page.new_shape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/search_for.html">Page.search_for</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/search_for_fuzzy.html">Page.search_for_fuzzy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/set_mediabox.html">Page.set_mediabox</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/set_cropbox.html">Page.set_cropbox</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/set_artbox.html">Page.set_artbox</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/set_bleedbox.html">Page.set_bleedbox</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/set_trimbox.html">Page.set_trimbox</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/rotation.html">Page.rotation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/cropbox_position.html">Page.cropbox_position</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/cropbox.html">Page.cropbox</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/artbox.html">Page.artbox</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/bleedbox.html">Page.bleedbox</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/trimbox.html">Page.trimbox</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/mediabox_size.html">Page.mediabox_size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/mediabox.html">Page.mediabox</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/transformation_matrix.html">Page.transformation_matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/rotation_matrix.html">Page.rotation_matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/derotation_matrix.html">Page.derotation_matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/first_link.html">Page.first_link</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/first_annot.html">Page.first_annot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/first_widget.html">Page.first_widget</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/number.html">Page.number</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/parent.html">Page.parent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/rect.html">Page.rect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../page/xref.html">Page.xref</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../pixmap.html">Pixmap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../point.html">Point</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quad.html">Quad</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rect.html">Rect</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../shape.html">Shape</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../story-class.html">Story</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../textpage.html">TextPage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../textwriter.html">TextWriter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tools.html">Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../widget.html">Widget</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../xml-class.html">Xml</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../json-schema.html">JSON Schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algebra.html">Operator Algebra for Geometry Objects</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../lowlevel.html">Low Level Functions and Classes</a><input aria-label="Toggle navigation of Low Level Functions and Classes" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../functions.html">Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../device.html">Device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../coop_low.html">Working together: DisplayList and TextPage</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../vars.html">Constants and Enumerations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../colors.html">Color Database</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Integrations</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../langchain/index.html">PyMuPDF and Langchain</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Other</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../app1.html">Appendix 1: Details on Text Extraction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../app2.html">Appendix 2: Considerations on Embedded Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../app3.html">Appendix 3: Assorted Technical Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../app4.html">Appendix 4: Performance Comparison Methodology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changes.html">Change Log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../znames.html">Deprecated Names</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/document/__init__.rst" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <style>
+
+    #searchAndLangugeHolder {
+        display:flex;
+        justify-content:space-between;
+        align-items: center;
+    }
+
+    #discordAndForumHolder {
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        margin-top:20px;
+    }
+
+    #languageToggle {
+        display: flex;
+        width:35%;
+        margin:8px 10px 0;
+    }
+
+    .forumLink {
+        display:flex;
+        align-items:baseline;
+        margin-top: -5px;
+        margin-left:10px;
+    }
+
+    #visit-pymupdf-io {
+        width:23%;
+        min-width:130px;
+        margin:8px 2% 0 0;
+    }
+
+    .sidebar-search-container.top {
+        width: 40%;
+    }
+
+    #button-select-en {
+        padding: 5px 10px;
+        background-color: #fff;
+        border: 1px solid #000;
+        border-radius: 10px 0 0 10px;
+        font-size: 14px;
+    }
+
+    #button-select-ja {
+        padding: 5px 10px;
+        background-color: #fff;
+        border: 1px solid #000;
+        border-radius: 0px;
+        border-left: 0;
+        font-size: 14px;
+    }
+
+    #button-select-ko {
+        padding: 5px 10px;
+        background-color: #fff;
+        border: 1px solid #000;
+        border-radius: 0px 10px 10px 0;
+        border-left: 0;
+        font-size: 14px;
+    }
+
+    #button-select-en, #button-select-ja, #button-select-ko, #button-select-en:hover, #button-select-ja:hover, #button-select-ko:hover   {
+        color: #fff;
+        text-decoration: none;
+    }
+
+    /* small screens */
+    @media all and (max-width : 768px)  {
+        #languageToggle {
+            width:50%;
+        }
+
+        .sidebar-search-container.top {
+            width: 50%;
+        }
+    }
+
+    @media all and (max-width : 700px)  {
+
+        #searchAndLangugeHolder, #discordAndForumHolder {
+            flex-direction: column;
+        }
+
+        #languageToggle {
+            width:100%;
+        }
+
+        .sidebar-search-container.top {
+            width: 100%;
+        }
+
+        .forumLink {
+            flex-direction: column;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+    }
+
+</style>
+
+<div id="searchAndLangugeHolder">
+    <button id="visit-pymupdf-io" class="cta orange" onclick="window.location='https://pymupdf.io?utm_source=rtd-pymupdf&utm_medium=rtd&utm_content=cta-button-header'">pymupdf.io</button>
+    <form id="headerSearchWidget" class="sidebar-search-container top" method="get" action="search.html" role="search">
+      <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+      <input type="hidden" name="check_keywords" value="yes">
+      <input type="hidden" name="area" value="default">
+    </form>
+    <div id="languageToggle">
+        <span><a id="button-select-en" href="javaScript:changeLanguage('en')">English</a></span>
+        <span><a id="button-select-ja" href="javaScript:changeLanguage('ja')">日本語</a></span>
+        <span><a id="button-select-ko" href="javaScript:changeLanguage('ko')">한국어</a></span>
+    </div>
+</div>
+
+<div id="discordAndForumHolder">
+    <div class="discordLink" style="display:flex;align-items:center;margin-top: 5px;">
+        <a href="https://artifex.com/discord/artifex/?utm_source=rtd-pymupdf&utm_medium=rtd&utm_content=cta-button-header id="findOnDiscord" target=_blank>Find <b>#pymupdf</b> on <b>Discord</b></a>
+        <a href="https://artifex.com/discord/artifex/?utm_source=rtd-pymupdf&utm_medium=rtd&utm_content=cta-button-header" target=_blank>
+            <div style="width:30px;height:30px;margin-left:5px;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127.14 96.36">
+                    <defs>
+                        <style>.discordLogoFill{fill:#5865f2;}</style>
+                    </defs>
+                    <g id="Discord_Logo" data-name="Discord Logo">
+                        <path class="discordLogoFill" d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
+                    </g>
+                </svg>
+            </div>
+        </a>
+    </div>
+    <div class="forumLink">
+        <div id="forumCTAText"></div><a id="winking-cow-link" style="font-weight: bold;" href="https://forum.mupdf.com?utm_source=rtd-pymupdf&utm_medium=rtd&utm_content=cta-button-header">Try our forum! <img alt="MuPDF Forum link logo" id="winking-cow-image" src="https://pymupdf.readthedocs.io/en/latest/_static/forum-logo.gif" width=38px height=auto /></a>
+    </div>
+</div>
+
+<script>
+    // highlightSelectedLanguage
+    var url_string = window.location.href;
+
+    if (document.getElementsByTagName('html')[0].getAttribute('lang')=="en") {
+        document.getElementById("button-select-en").style.backgroundColor = "#ff6600";
+        document.getElementById("button-select-ja").style.color = "#000";
+        document.getElementById("button-select-ko").style.color = "#000";
+    } else if (document.getElementsByTagName('html')[0].getAttribute('lang')=="ja") {
+        document.getElementById("button-select-ja").style.backgroundColor = "#ff6600";
+        document.getElementById("button-select-en").style.color = "#000";
+        document.getElementById("button-select-ko").style.color = "#000";
+    } else if (document.getElementsByTagName('html')[0].getAttribute('lang')=="ko") {
+        document.getElementById("button-select-ko").style.backgroundColor = "#ff6600";
+        document.getElementById("button-select-en").style.color = "#000";
+        document.getElementById("button-select-ja").style.color = "#000";
+    }
+
+
+    function changeLanguage(lang) {
+        var new_url;
+
+        if (lang == "en") {
+            new_url = url_string.replace(/\/(ko|ja)\//, "/en/");
+        } else if (lang == "ja") {
+            new_url = url_string.replace(/\/(ko|en)\//, "/ja/");
+        } else if (lang == "ko") {
+            new_url = url_string.replace(/\/(ja|en)\//, "/ko/");
+        }
+
+        window.location.replace(new_url);
+    }
+
+    // winking cow
+    const link = document.getElementById('winking-cow-link');
+    const img = document.getElementById('winking-cow-image');
+
+    link.addEventListener('mouseenter', function() {
+        img.src = 'https://pymupdf.readthedocs.io/en/latest/_static/forum-logo-wink.png';
+    });
+
+    link.addEventListener('mouseleave', function() {
+        img.src = 'https://pymupdf.readthedocs.io/en/latest/_static/forum-logo.gif';
+    });
+
+</script><section id="document-init">
+<h1>Document.__init__<a class="headerlink" href="#document-init" title="Link to this heading">¶</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Document</span></span></dt>
+<dd><blockquote>
+<div><dl class="py method" id="index-0">
+<dt class="sig sig-object py" id="Document.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filetype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">archive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rect</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fontsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">11</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Document.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Create a <code class="docutils literal notranslate"><span class="pre">Document</span></code> object.</p>
+<ul class="simple">
+<li><p>With default parameters, a <strong>new empty PDF</strong> document will be created.</p></li>
+<li><p>If <code class="docutils literal notranslate"><span class="pre">stream</span></code> is given, then the document is created from memory.</p></li>
+<li><p>If <code class="docutils literal notranslate"><span class="pre">stream</span></code> is <code class="xref any docutils literal notranslate"><span class="pre">None</span></code>, then a document is created from the file given by <code class="docutils literal notranslate"><span class="pre">filename</span></code>.</p></li>
+</ul>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>filename</strong> (<em>str</em><em>,</em><em>pathlib</em>) – A UTF-8 string or <code class="docutils literal notranslate"><span class="pre">pathlib.Path</span></code> object containing a file path. The document type is always determined from the file content.  The <code class="docutils literal notranslate"><span class="pre">filetype</span></code> parameter is ignored, except when content inspection was unsuccessful. This is regularly the case for plain text types like “txt”, “html”, “xml” etc. with a wrong or missing file extension.</p></li>
+<li><p><strong>stream</strong> (<em>bytes</em><em>,</em><em>bytearray</em><em>,</em><em>BytesIO</em>) – A memory area containing file data. The document type is always detected from the data content. The <code class="docutils literal notranslate"><span class="pre">filetype</span></code> parameter is ignored, except when content inspection was unsuccessful. This is regularly the case for plain text types like “txt”, “html”, “xml” etc.</p></li>
+<li><p><strong>filetype</strong> (<em>str</em>) – A string specifying the type of document. This is only ever needed when file content inspection fails. Text types like “txt”, “html”, “xml” etc. cannot be disambiguated by their content. When such files are provided in memory or being provided with the wrong file extension, this parameter <strong>must</strong> be used.</p></li>
+<li><p><strong>archive</strong> (<a class="reference internal" href="../archive-class.html#Archive" title="Archive"><em>Archive</em></a>) – An optional <a class="reference internal" href="../archive-class.html#archive"><span class="std std-ref">Archive</span></a> object to use as a source for resources like fonts and images. <em>(new in v1.28.0)</em></p></li>
+<li><p><strong>rect</strong> (<em>rect_like</em>) – A rectangle specifying the desired page size. This parameter is only meaningful for documents with a variable page layout (“reflowable” documents), like e-books, MD or HTML, and ignored otherwise. If specified, it must be a non-empty, finite rectangle with top-left coordinates (0, 0). Together with parameter <a class="reference internal" href="../glossary.html#fontsize" title="fontsize"><code class="xref py py-data docutils literal notranslate"><span class="pre">fontsize</span></code></a>, each page will be accordingly laid out and hence also determine the number of pages.</p></li>
+<li><p><strong>width</strong> (<em>float</em>) – May be used together with <code class="docutils literal notranslate"><span class="pre">height</span></code> as an alternative to <code class="docutils literal notranslate"><span class="pre">rect</span></code> to specify layout information.</p></li>
+<li><p><strong>height</strong> (<em>float</em>) – May be used together with <code class="docutils literal notranslate"><span class="pre">width</span></code> as an alternative to <code class="docutils literal notranslate"><span class="pre">rect</span></code> to specify layout information.</p></li>
+<li><p><strong>fontsize</strong> (<em>float</em>) – the default <a class="reference internal" href="../glossary.html#fontsize" title="fontsize"><code class="xref py py-data docutils literal notranslate"><span class="pre">fontsize</span></code></a> for reflowable document types. This parameter is ignored if none of the parameters <code class="docutils literal notranslate"><span class="pre">rect</span></code> or <code class="docutils literal notranslate"><span class="pre">width</span></code> and <code class="docutils literal notranslate"><span class="pre">height</span></code> are specified. Will be used to calculate the page layout.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>TypeError</strong> – if the <em>type</em> of any parameter does not conform.</p></li>
+<li><p><strong>FileNotFoundError</strong> – if the file / path cannot be found. Re-implemented as subclass of <code class="xref any docutils literal notranslate"><span class="pre">RuntimeError</span></code>.</p></li>
+<li><p><strong>EmptyFileError</strong> – if the file / path is empty or the <code class="xref any docutils literal notranslate"><span class="pre">bytes</span></code> object in memory has zero length. A subclass of <code class="xref any docutils literal notranslate"><span class="pre">FileDataError</span></code> and <code class="xref any docutils literal notranslate"><span class="pre">RuntimeError</span></code>.</p></li>
+<li><p><strong>ValueError</strong> – if an unknown file type is explicitly specified.</p></li>
+<li><p><strong>FileDataError</strong> – if the document has an invalid structure for the given type – or is no file at all (but e.g. a folder). A subclass of <code class="xref any docutils literal notranslate"><span class="pre">RuntimeError</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A document object. If the document cannot be created, an exception is raised in the above sequence. Note that PyMuPDF-specific exceptions, <code class="xref any docutils literal notranslate"><span class="pre">FileNotFoundError</span></code>, <code class="xref any docutils literal notranslate"><span class="pre">EmptyFileError</span></code> and <code class="xref any docutils literal notranslate"><span class="pre">FileDataError</span></code> are intercepted if you check for <code class="xref any docutils literal notranslate"><span class="pre">RuntimeError</span></code>.</p>
+</dd>
+</dl>
+<p>In case of problems you can see more detail in the internal messages store: <code class="xref any docutils literal notranslate"><span class="pre">print(pymupdf.TOOLS.mupdf_warnings())</span></code> (which will be emptied by this call, but you can also prevent this – consult <a class="reference internal" href="../tools.html#Tools.mupdf_warnings" title="Tools.mupdf_warnings"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Tools.mupdf_warnings()</span></code></a>).</p>
+<p>Overview of possible forms, note: <a class="reference internal" href="../how-to-open-a-file.html#open" title="open"><code class="xref py py-meth docutils literal notranslate"><span class="pre">open()</span></code></a> is a synonym of <a class="reference internal" href="../document.html#Document" title="Document"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Document()</span></code></a>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># from a file</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">pymupdf</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"some.xps"</span><span class="p">)</span>
+<span class="c1"># handle wrong extension</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">pymupdf</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"some.file"</span><span class="p">,</span> <span class="n">filetype</span><span class="o">=</span><span class="s2">"xps"</span><span class="p">)</span>  <span class="c1"># assert expected type</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">pymupdf</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"some.file"</span><span class="p">,</span> <span class="n">filetype</span><span class="o">=</span><span class="s2">"txt"</span><span class="p">)</span>  <span class="c1"># treat as plain text</span>
+
+<span class="c1"># from memory</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">pymupdf</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">stream</span><span class="o">=</span><span class="n">mem_area</span><span class="p">)</span>  <span class="c1"># works for any supported type</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">pymupdf</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">stream</span><span class="o">=</span><span class="n">unknown_type</span><span class="p">,</span> <span class="n">filetype</span><span class="o">=</span><span class="s2">"txt"</span><span class="p">)</span>  <span class="c1"># treat as plain text</span>
+
+<span class="c1"># new empty PDF</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">pymupdf</span><span class="o">.</span><span class="n">open</span><span class="p">()</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">pymupdf</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">pymupdf</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">""</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Raster images with a wrong (but supported) file extension <strong>are no problem</strong>. MuPDF will determine the correct image type when file <strong>content</strong> is actually accessed and will process it without complaint.</p>
+<p>See <a class="reference internal" href="../how-to-open-a-file.html#supported-file-types"><span class="std std-ref">supported file types</span></a> for more information.</p>
+</div>
+<p>The Document class can be also be used as a <strong>context manager</strong>. Exiting the content manager will close the document automatically.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">pymupdf</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">pymupdf</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="o">...</span><span class="p">)</span> <span class="k">as</span> <span class="n">doc</span><span class="p">:</span>
+<span class="go">        for page in doc: print(f"page {page.number}")</span>
+<span class="go">page 0</span>
+<span class="go">page 1</span>
+<span class="go">page 2</span>
+<span class="go">page 3</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">is_closed</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt;</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div></blockquote>
+</dd></dl>
+
+<hr class="docutils" id="documentation-footer" />
+<p style="color:#999" id="footerDisclaimer">This software is provided AS-IS with no warranty, either express or implied. This software is distributed under license and may not be copied, modified or distributed except as expressly authorized under the terms of that license. Refer to licensing information at <a href="https://www.artifex.com?utm_source=rtd-pymupdf&utm_medium=rtd&utm_content=footer-link">artifex.com</a> or contact Artifex Software Inc., 39 Mesa Street, Suite 108A, San Francisco CA 94129, United States for further information.</p>
+
+<script>
+
+   let docLanguage = document.getElementsByTagName('html')[0].getAttribute('lang');
+
+   function getHeaderAndFooterTranslation(str) {
+       if (docLanguage == "ja") {
+           if (str == "Find <b>#pymupdf</b> on <b>Discord</b>") {
+               return "<b>Discord</b>の <b>#pymupdf</b> を見つける";
+           } else if (str == "Have a<b>&nbsp;question</b>? Need some<b>&nbsp;answers</b>?&nbsp;") {
+               return "質問がありますか？答えが必要ですか？";
+           }
+           else if (str == "This software is provided AS-IS with no warranty, either express or implied. This software is distributed under license and may not be copied, modified or distributed except as expressly authorized under the terms of that license. Refer to licensing information at <a href='https://www.artifex.com?utm_source=rtd-pymupdf&utm_medium=rtd&utm_content=footer-link'>artifex.com</a> or contact Artifex Software Inc., 39 Mesa Street, Suite 108A, San Francisco CA 94129, United States for further information.") {
+
+               return "このソフトウェアは無保証で提供されており、明示または黙示を問わず、いかなる保証もありません。このソフトウェアはライセンスの下で配布され、ライセンスの条件に明示的に許可されている場合を除き、コピー、変更、または配布してはなりません。ライセンシング情報については、<a href='https://www.artifex.com?utm_source=rtd-pymupdf&utm_medium=rtd&utm_content=footer-link'>artifex.com</a>でライセンス情報を参照するか、アメリカ合衆国カリフォルニア州サンフランシスコのArtifex Software Inc. までお問い合わせください。"
+
+           }
+       } else if (docLanguage == "ko") {
+           if (str == "Find <b>#pymupdf</b> on <b>Discord</b>") {
+               return "<b>Discord</b> 에서 <b>#pymupdf</b> 찾기";
+           } else if (str == "Have a <b>&nbsp;question</b>? Need some <b>&nbsp;answers</b>?&nbsp;") {
+               return "<b>&nbsp;질문</b>이 있으신가요? <b>&nbsp;답변</b>이 필요하신가요?&nbsp;";
+           }
+           else if (str == "This software is provided AS-IS with no warranty, either express or implied. This software is distributed under license and may not be copied, modified or distributed except as expressly authorized under the terms of that license. Refer to licensing information at <a href='https://www.artifex.com?utm_source=rtd-pymupdf&utm_medium=rtd&utm_content=footer-link'>artifex.com</a> or contact Artifex Software Inc., 39 Mesa Street, Suite 108A, San Francisco CA 94129, United States for further information.") {
+               return "이 소프트웨어는 명시적이든 묵시적이든 어떠한 보증도 없이 있는 그대로 제공됩니다. 이 소프트웨어는 라이선스에 따라 배포되며, 해당 라이선스 조건에 명시적으로 승인된 경우를 제외하고는 복사, 수정 또는 배포할 수 없습니다. 라이선스 정보는 <a href='https://www.artifex.com?utm_source=rtd-pymupdf&utm_medium=rtd&utm_content=footer-link'>artifex.com</a> 에서 참조하거나, 미국 캘리포니아주 샌프란시스코 Mesa Street 39, Suite 108A 소재 Artifex Software Inc. 에 문의하시기 바랍니다."
+           }
+       }
+
+       return str;
+   }
+
+   document.getElementById("findOnDiscord").innerHTML = getHeaderAndFooterTranslation("Find <b>#pymupdf</b> on <b>Discord</b>");
+   document.getElementById("forumCTAText").innerHTML = getHeaderAndFooterTranslation("Have a<b>&nbsp;question</b>? Need some<b>&nbsp;answers</b>?&nbsp;");
+   document.getElementById("footerDisclaimer").innerHTML = getHeaderAndFooterTranslation("This software is provided AS-IS with no warranty, either express or implied. This software is distributed under license and may not be copied, modified or distributed except as expressly authorized under the terms of that license. Refer to licensing information at <a href='https://www.artifex.com?utm_source=rtd-pymupdf&utm_medium=rtd&utm_content=footer-link'>artifex.com</a> or contact Artifex Software Inc., 39 Mesa Street, Suite 108A, San Francisco CA 94129, United States for further information.");
+
+
+   // more translation for admonition-title as the in-built translation isn't great, needs: 注釈 -> 注
+   if (docLanguage == "ja") {
+       const collection = document.getElementsByClassName("admonition-title");
+       for (var i=0;i<collection.length;i++) {
+           collection[i].innerHTML = "注";
+       }
+   }
+
+
+</script><p class="footer-version">This documentation covers all versions up to 2.2.</p>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="get_oc.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Document.get_oc</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="../document.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Document</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2015-2026, Artifex
+            </div>
+            Made with 
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            <div class="last-updated">
+              Last updated on 05. Dec 2026</div>
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Document.__init__</a><ul>
+<li><a class="reference internal" href="#Document.__init__"><code class="docutils literal notranslate"><span class="pre">Document.__init__()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=b4921303"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    </body>
+</html>
